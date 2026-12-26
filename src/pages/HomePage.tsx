@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { BiodataSheet } from '../components/BiodataSheet'
 import { defaultBiodata } from '../data/defaultBiodata'
 import { templates } from '../data/templates'
@@ -20,7 +20,7 @@ const biodataTemplates: Array<{
     id: 'classic',
     title: 'Marriage Biodata',
     description:
-      'Traditional biodata with personal, family, and contact details. Add or remove keys, and include a header image or photo if needed.',
+      'Traditional biodata with personal, family, and contact details. Add one corner design, then mirror it horizontally or vertically.',
     previewId: 'preview-biodata',
     data: defaultBiodata('classic'),
   },
@@ -33,6 +33,42 @@ const biodataTemplates: Array<{
     data: defaultBiodata('floral'),
   },
 ]
+
+function TemplateCard({
+  title,
+  description,
+  onCreate,
+  children,
+}: {
+  title: string
+  description: string
+  onCreate: () => void
+  children: ReactNode
+}) {
+  return (
+    <article className="glass w-[min(360px,calc((100%-3.5rem)/3))] overflow-hidden rounded-[28px] max-[1100px]:w-full">
+      <div
+        className="pointer-events-none flex h-[430px] justify-center overflow-hidden bg-white/35"
+        aria-hidden="true"
+      >
+        <div className="origin-top scale-[0.36]">{children}</div>
+      </div>
+      <div className="px-5 pt-[18px] pb-[22px]">
+        <h2 className="mt-0 mb-2 text-[22px] font-bold">{title}</h2>
+        <p className="mt-0 mb-4 text-sm leading-normal text-[#4b5563]">
+          {description}
+        </p>
+        <button
+          type="button"
+          className="glass-btn-primary cursor-pointer rounded-full px-5 py-2.5 font-semibold text-white"
+          onClick={onCreate}
+        >
+          Create
+        </button>
+      </div>
+    </article>
+  )
+}
 
 export function HomePage({ onCreate, onCreateBiodata }: HomePageProps) {
   const [category, setCategory] = useState<'resume' | 'biodata'>('resume')
@@ -90,68 +126,28 @@ export function HomePage({ onCreate, onCreateBiodata }: HomePageProps) {
           {templates.map((template) => {
             const Preview = template.Component
             return (
-              <article
+              <TemplateCard
                 key={template.id}
-                className="glass w-[min(360px,calc((100%-3.5rem)/3))] overflow-hidden rounded-[28px] max-[1100px]:w-full"
+                title={template.title}
+                description={template.description}
+                onCreate={() => onCreate(template.id)}
               >
-                <div
-                  className="pointer-events-none flex h-[430px] justify-center overflow-hidden bg-white/35"
-                  aria-hidden="true"
-                >
-                  <div className="origin-top scale-[0.36]">
-                    <Preview data={template.data} sheetId={template.previewId} />
-                  </div>
-                </div>
-                <div className="px-5 pt-[18px] pb-[22px]">
-                  <h2 className="mt-0 mb-2 text-[22px] font-bold">
-                    {template.title}
-                  </h2>
-                  <p className="mt-0 mb-4 text-sm leading-normal text-[#4b5563]">
-                    {template.description}
-                  </p>
-                  <button
-                    type="button"
-                    className="glass-btn-primary cursor-pointer rounded-full px-5 py-2.5 font-semibold text-white"
-                    onClick={() => onCreate(template.id)}
-                  >
-                    Create
-                  </button>
-                </div>
-              </article>
+                <Preview data={template.data} sheetId={template.previewId} />
+              </TemplateCard>
             )
           })}
         </div>
       ) : (
         <div className="flex flex-wrap justify-center gap-7">
           {biodataTemplates.map((template) => (
-            <article
+            <TemplateCard
               key={template.id}
-              className="glass w-[min(360px,calc((100%-3.5rem)/3))] overflow-hidden rounded-[28px] max-[1100px]:w-full"
+              title={template.title}
+              description={template.description}
+              onCreate={() => onCreateBiodata(template.id)}
             >
-              <div
-                className="pointer-events-none flex h-[430px] justify-center overflow-hidden bg-white/35"
-                aria-hidden="true"
-              >
-                <div className="origin-top scale-[0.36]">
-                  <BiodataSheet data={template.data} sheetId={template.previewId} />
-                </div>
-              </div>
-              <div className="px-5 pt-[18px] pb-[22px]">
-                <h2 className="mt-0 mb-2 text-[22px] font-bold">
-                  {template.title}
-                </h2>
-                <p className="mt-0 mb-4 text-sm leading-normal text-[#4b5563]">
-                  {template.description}
-                </p>
-                <button
-                  type="button"
-                  className="glass-btn-primary cursor-pointer rounded-full px-5 py-2.5 font-semibold text-white"
-                  onClick={() => onCreateBiodata(template.id)}
-                >
-                  Create
-                </button>
-              </div>
-            </article>
+              <BiodataSheet data={template.data} sheetId={template.previewId} />
+            </TemplateCard>
           ))}
         </div>
       )}

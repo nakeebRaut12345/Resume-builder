@@ -4,7 +4,12 @@ import { BiodataSheet } from './components/BiodataSheet'
 import { LiquidBackdrop } from './components/LiquidBackdrop'
 import { ResumeEditor } from './components/ResumeEditor'
 import { TipDownloadModal } from './components/TipDownloadModal'
-import { biodataFullName, defaultBiodata } from './data/defaultBiodata'
+import {
+  BIODATA_SHEET_HEIGHT,
+  BIODATA_SHEET_WIDTH,
+  biodataFullName,
+  defaultBiodata,
+} from './data/defaultBiodata'
 import { resumeForTemplate } from './data/defaultResume'
 import { templateById } from './data/templates'
 import { HomePage } from './pages/HomePage'
@@ -39,7 +44,7 @@ function App() {
 
     const updateScale = () => {
       const available = Math.max(stage.clientWidth - 8, 280)
-      setPreviewScale(Math.min(1, available / 794))
+      setPreviewScale(Math.min(1, available / BIODATA_SHEET_WIDTH))
     }
 
     updateScale()
@@ -88,8 +93,8 @@ function App() {
     const previousWidth = wrapper.style.width
     const previousHeight = wrapper.style.height
     inner.style.transform = 'scale(1)'
-    wrapper.style.width = '794px'
-    wrapper.style.height = '1123px'
+    wrapper.style.width = `${BIODATA_SHEET_WIDTH}px`
+    wrapper.style.height = `${BIODATA_SHEET_HEIGHT}px`
 
     try {
       await downloadResumePdf(sheet, fileName)
@@ -183,8 +188,8 @@ function App() {
             <div
               className="resume-scale relative"
               style={{
-                width: 794 * previewScale,
-                height: 1123 * previewScale,
+                width: BIODATA_SHEET_WIDTH * previewScale,
+                height: BIODATA_SHEET_HEIGHT * previewScale,
               }}
             >
               <div
@@ -194,7 +199,7 @@ function App() {
                 {isBiodata ? (
                   <BiodataSheet
                     data={biodata}
-                    interactive={biodata.template === 'floral'}
+                    interactive
                     onDecorationsChange={(decorations) =>
                       setBiodata((current) => ({ ...current, decorations }))
                     }

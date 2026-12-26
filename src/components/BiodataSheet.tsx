@@ -1,30 +1,17 @@
-import type { BiodataData, BiodataDecoration } from '../types'
+import type { BiodataTemplateId } from '../types'
+import type { BiodataTemplateProps } from './BiodataPage'
 import { BiodataTemplate } from './BiodataTemplate'
 import { BiodataTemplateFloral } from './BiodataTemplateFloral'
 
-type Props = {
-  data: BiodataData
-  sheetId?: string
-  interactive?: boolean
-  onDecorationsChange?: (decorations: BiodataDecoration[]) => void
+const biodataTemplates: Record<
+  BiodataTemplateId,
+  (props: BiodataTemplateProps) => ReturnType<typeof BiodataTemplate>
+> = {
+  classic: BiodataTemplate,
+  floral: BiodataTemplateFloral,
 }
 
-export function BiodataSheet({
-  data,
-  sheetId,
-  interactive,
-  onDecorationsChange,
-}: Props) {
-  if (data.template === 'floral') {
-    return (
-      <BiodataTemplateFloral
-        data={data}
-        interactive={interactive}
-        onDecorationsChange={onDecorationsChange}
-        sheetId={sheetId}
-      />
-    )
-  }
-
-  return <BiodataTemplate data={data} sheetId={sheetId} />
+export function BiodataSheet(props: BiodataTemplateProps) {
+  const Template = biodataTemplates[props.data.template]
+  return <Template {...props} />
 }

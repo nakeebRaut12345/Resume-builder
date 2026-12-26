@@ -5,6 +5,7 @@ import type {
   BiodataSection,
   BiodataTemplateId,
 } from '../types'
+import { biodataTemplateTheme } from './biodataTheme'
 import { createId } from './defaultResume'
 
 export const BIODATA_SHEET_WIDTH = 794
@@ -106,6 +107,13 @@ export function mirrorBiodataDecoration(
   })
 }
 
+export function decorationFlipTransform(
+  decoration: Pick<BiodataDecoration, 'flipX' | 'flipY'>,
+) {
+  if (!decoration.flipX && !decoration.flipY) return undefined
+  return `scale(${decoration.flipX ? -1 : 1}, ${decoration.flipY ? -1 : 1})`
+}
+
 export function hasMirroredDecoration(
   decorations: BiodataDecoration[],
   decoration: BiodataDecoration,
@@ -200,8 +208,8 @@ export function defaultBiodata(
       headerImage: '',
       headerText: '',
       photo: '/biodata-photo-floral.png',
-      pageColor: '#ffffff',
-      border: 'none',
+      pageColor: biodataTemplateTheme.floral.pageColor,
+      border: biodataTemplateTheme.floral.border,
       sections: floralSections(),
       decorations: [
         createBiodataDecoration(biodataCornerImages[0].src, { x: -8, y: -8 }),
@@ -214,8 +222,8 @@ export function defaultBiodata(
     headerImage: '/biodata-header.svg',
     headerText: '|| Shree Ganeshaya Namah ||',
     photo: '/biodata-photo.png',
-    pageColor: '#f6e6c4',
-    border: 'double',
+    pageColor: biodataTemplateTheme.classic.pageColor,
+    border: biodataTemplateTheme.classic.border,
     sections: classicSections(),
     decorations: [],
   }

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useState } from 'react'
 import type {
   EducationItem,
   ExperienceItem,
@@ -7,6 +7,16 @@ import type {
   SectionId,
 } from '../types'
 import { createId } from '../data/defaultResume'
+import {
+  cardClass,
+  colorInputClass,
+  colorPickClass,
+  fieldClass,
+  ghostButtonClass,
+  inputClass,
+  readImageFile,
+} from './editorStyles'
+import { EditorSection } from './editorUi'
 
 type ResumeEditorProps = {
   data: ResumeData
@@ -25,17 +35,8 @@ type EditorPanelId =
   | 'experience'
   | 'projects'
 
-const fieldClass = 'mb-2.5 flex flex-col gap-1.5 text-[13px] text-[#4b5563]'
-const inputClass =
-  'glass-input w-full rounded-2xl px-2.5 py-[9px] text-[#1f2430] outline-none'
-const colorPickClass =
-  'mb-0 flex flex-row items-center justify-between gap-2 text-[13px] text-[#4b5563]'
-const colorInputClass =
-  'glass-input h-8 w-[42px] cursor-pointer rounded-xl p-0.5'
 const addButtonClass =
   'glass-btn-primary cursor-pointer rounded-full px-3.5 py-2 text-white'
-const cardClass = 'glass mb-3 rounded-[18px] p-3'
-const ghostButtonClass = 'cursor-pointer bg-transparent p-0 text-[#9b3d3d]'
 
 const defaultOpenPanels: Record<EditorPanelId, boolean> = {
   colors: true,
@@ -56,49 +57,6 @@ function updateListItem<T extends { id: string }>(
   patch: Partial<T>,
 ) {
   return items.map((item) => (item.id === id ? { ...item, ...patch } : item))
-}
-
-function EditorSection({
-  title,
-  open,
-  onToggle,
-  actions,
-  children,
-}: {
-  title: string
-  open: boolean
-  onToggle: () => void
-  actions?: ReactNode
-  children: ReactNode
-}) {
-  return (
-    <section className="glass rounded-[18px] px-3 py-2.5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <button
-          type="button"
-          className="flex min-w-0 flex-1 cursor-pointer items-center gap-2 bg-transparent p-0 text-left"
-          aria-expanded={open}
-          onClick={onToggle}
-        >
-          <span
-            aria-hidden="true"
-            className={`inline-block text-[11px] text-[#3b4252] transition-transform ${
-              open ? 'rotate-90' : ''
-            }`}
-          >
-            ▸
-          </span>
-          <h2 className="m-0 text-sm font-bold tracking-[0.08em] text-[#3b4252] uppercase">
-            {title}
-          </h2>
-        </button>
-        {actions ? (
-          <div className="flex flex-wrap items-center gap-2">{actions}</div>
-        ) : null}
-      </div>
-      {open ? <div className="mt-3">{children}</div> : null}
-    </section>
-  )
 }
 
 export function ResumeEditor({ data, onChange }: ResumeEditorProps) {
@@ -234,13 +192,7 @@ export function ResumeEditor({ data, onChange }: ResumeEditorProps) {
             onChange={(event) => {
               const file = event.target.files?.[0]
               if (!file) return
-              const reader = new FileReader()
-              reader.onload = () => {
-                if (typeof reader.result === 'string') {
-                  setField('photo', reader.result)
-                }
-              }
-              reader.readAsDataURL(file)
+              readImageFile(file, (photo) => setField('photo', photo))
             }}
           />
         </label>
