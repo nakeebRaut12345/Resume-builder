@@ -1,4 +1,4 @@
-import type { MouseEvent, ReactNode } from 'react'
+import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { HomeSeoContent } from '../components/HomeSeoContent'
 import { BiodataSheet } from '../components/BiodataSheet'
 import {
@@ -7,7 +7,11 @@ import {
   HOME_PATH,
   resumeEditorPath,
 } from '../config/site'
-import { defaultBiodata } from '../data/defaultBiodata'
+import {
+  BIODATA_SHEET_HEIGHT,
+  BIODATA_SHEET_WIDTH,
+  defaultBiodata,
+} from '../data/defaultBiodata'
 import { templates } from '../data/templates'
 import type { BiodataTemplateId, TemplateId } from '../types'
 
@@ -61,6 +65,53 @@ function handleInternalClick(
   action()
 }
 
+function TemplatePreview({ children }: { children: ReactNode }) {
+  const frameRef = useRef<HTMLDivElement>(null)
+  const [scale, setScale] = useState(0.36)
+
+  useLayoutEffect(() => {
+    const frame = frameRef.current
+    if (!frame) return
+
+    const updateScale = () => {
+      const available = Math.max(frame.clientWidth - 16, 120)
+      setScale(Math.min(0.62, available / BIODATA_SHEET_WIDTH))
+    }
+
+    updateScale()
+    const observer = new ResizeObserver(updateScale)
+    observer.observe(frame)
+    return () => observer.disconnect()
+  }, [])
+
+  return (
+    <div
+      ref={frameRef}
+      className="pointer-events-none flex justify-center overflow-hidden bg-white/35 px-3 py-3 min-[450px]:max-[1100px]:h-full min-[450px]:max-[1100px]:px-2"
+      aria-hidden="true"
+    >
+      <div
+        className="relative shrink-0"
+        style={{
+          width: BIODATA_SHEET_WIDTH * scale,
+          height: BIODATA_SHEET_HEIGHT * scale,
+        }}
+      >
+        <div
+          className="absolute top-0 left-0 origin-top-left"
+          style={{
+            width: BIODATA_SHEET_WIDTH,
+            height: BIODATA_SHEET_HEIGHT,
+            transform: `scale(${scale})`,
+          }}
+        >
+          {children}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 function TemplateCard({
   title,
   description,
@@ -75,21 +126,20 @@ function TemplateCard({
   children: ReactNode
 }) {
   return (
-    <article className="glass w-[min(360px,calc((100%-3.5rem)/3))] overflow-hidden rounded-[28px] max-[1100px]:w-full">
-      <div
-        className="pointer-events-none flex h-[430px] justify-center overflow-hidden bg-white/35"
-        aria-hidden="true"
-      >
-        <div className="origin-top scale-[0.36]">{children}</div>
+    <article className="glass w-[min(360px,calc((100%-3.5rem)/3))] overflow-hidden rounded-[28px] max-[1100px]:w-full min-[450px]:max-[1100px]:flex min-[450px]:max-[1100px]:items-stretch">
+      <div className="min-[450px]:max-[1100px]:order-2 min-[450px]:max-[1100px]:w-1/2">
+        <TemplatePreview>{children}</TemplatePreview>
       </div>
-      <div className="px-5 pt-[18px] pb-[22px]">
-        <h2 className="mt-0 mb-2 text-[22px] font-bold">{title}</h2>
-        <p className="mt-0 mb-4 text-sm leading-normal text-[#4b5563]">
+      <div className="px-5 pt-[18px] pb-[22px] max-[450px]:text-center min-[450px]:max-[1100px]:order-1 min-[450px]:max-[1100px]:flex min-[450px]:max-[1100px]:w-1/2 min-[450px]:max-[1100px]:flex-col min-[450px]:max-[1100px]:items-center min-[450px]:max-[1100px]:justify-center min-[450px]:max-[1100px]:px-4 min-[450px]:max-[1100px]:py-6 min-[450px]:max-[1100px]:text-center">
+        <h2 className="mt-0 mb-2 text-[22px] font-bold max-[640px]:text-[18px]">
+          {title}
+        </h2>
+        <p className="mt-0 mb-4 text-sm leading-normal text-[#4b5563] max-[640px]:text-[13px]">
           {description}
         </p>
         <a
           href={href}
-          className="glass-btn-primary inline-flex cursor-pointer rounded-full px-5 py-2.5 font-semibold text-white no-underline"
+          className="glass-btn-primary inline-flex cursor-pointer rounded-full px-5 py-2.5 font-semibold text-white no-underline max-[1100px]:justify-center max-[450px]:min-w-[140px] min-[450px]:max-[1100px]:min-w-[120px]"
           onClick={(event) => handleInternalClick(event, onCreate)}
         >
           Create
