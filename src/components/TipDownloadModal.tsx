@@ -39,7 +39,7 @@ export function TipDownloadModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="glass-strong max-h-[calc(100vh-2rem)] w-full max-w-[420px] overflow-y-auto rounded-[28px] px-6 py-5 text-[#1f2430]"
+        className="max-h-[calc(100vh-2rem)] w-full max-w-[420px] overflow-y-auto rounded-[28px] border border-[#e5e7eb] bg-white px-6 py-5 text-[#1f2430] shadow-[0_16px_40px_rgb(31_36_48_/_0.16)]"
         onClick={(event) => event.stopPropagation()}
       >
         <p className="m-0 inline-flex rounded-full bg-[#f3e0b8] px-2.5 py-1 text-[11px] font-semibold tracking-[0.16em] text-[#7a4e12] uppercase">
@@ -85,7 +85,7 @@ export function TipDownloadModal({
         <div className="flex flex-wrap justify-end gap-2.5">
           <button
             type="button"
-            className="glass-btn cursor-pointer rounded-full px-3.5 py-2.5 text-[#1f2430] disabled:cursor-wait disabled:opacity-70"
+            className="cursor-pointer rounded-full border border-[#d1d5db] bg-[#f3f4f6] px-3.5 py-2.5 text-[#1f2430] disabled:cursor-wait disabled:opacity-70"
             onClick={onClose}
             disabled={downloading}
           >
