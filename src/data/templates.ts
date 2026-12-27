@@ -57,8 +57,9 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'classic',
     label: 'Template 1',
-    title: 'Template 1',
-    description: 'Classic two-column resume with a clean header and sidebar.',
+    title: 'Classic Two-Column Resume',
+    description:
+      'Classic two-column resume template with a clean header, sidebar, and space for contact, skills, and work history.',
     previewId: 'preview-classic',
     data: defaultResume,
     Component: ResumeTemplate,
@@ -66,9 +67,9 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'modern',
     label: 'Template 2',
-    title: 'Template 2',
+    title: 'Modern Sidebar Resume',
     description:
-      'Modern green sidebar resume with photo, skills, and work history.',
+      'Modern resume template with a green sidebar, photo, skills, and work history.',
     previewId: 'preview-modern',
     data: modernResume,
     Component: ResumeTemplateTwo,
@@ -76,7 +77,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'creative',
     label: 'Template 3',
-    title: 'Template 3',
+    title: 'Creative Dark Header Resume',
     description:
       'Dark header resume with photo, skill tags, and project highlights.',
     previewId: 'preview-creative',
@@ -86,9 +87,9 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'minimal',
     label: 'Template 4',
-    title: 'Template 4',
+    title: 'ATS-Friendly Resume',
     description:
-      'ATS-friendly single-column resume with clear headings and simple structure.',
+      'ATS-friendly single-column resume template with clear headings and a simple structure.',
     previewId: 'preview-minimal',
     data: minimalResume,
     Component: ResumeTemplateFour,
@@ -96,7 +97,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'executive',
     label: 'Template 5',
-    title: 'Template 5',
+    title: 'Executive Resume',
     description:
       'Elegant executive resume with serif type, gold accents, and a leadership focus.',
     previewId: 'preview-executive',
@@ -106,7 +107,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'tech',
     label: 'Template 6',
-    title: 'Template 6',
+    title: 'Developer Resume',
     description:
       'Developer resume with a dark sidebar, skill chips, and project highlights.',
     previewId: 'preview-tech',
@@ -116,7 +117,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'timeline',
     label: 'Template 7',
-    title: 'Template 7',
+    title: 'Timeline Resume',
     description:
       'Timeline resume that maps experience and education along a clear date rail.',
     previewId: 'preview-timeline',
@@ -126,7 +127,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'bold',
     label: 'Template 8',
-    title: 'Template 8',
+    title: 'Bold Contemporary Resume',
     description:
       'Bold contemporary resume with a color bar, photo, and skill tags.',
     previewId: 'preview-bold',
@@ -136,7 +137,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'academic',
     label: 'Template 9',
-    title: 'Template 9',
+    title: 'Academic CV',
     description:
       'Academic CV with serif type, education first, and room for selected work.',
     previewId: 'preview-academic',
@@ -146,7 +147,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'clinical',
     label: 'Template 10',
-    title: 'Template 10',
+    title: 'Clinical Resume',
     description:
       'Clinical resume with a teal header, photo, and licenses up front.',
     previewId: 'preview-clinical',
@@ -156,7 +157,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'compact',
     label: 'Template 11',
-    title: 'Template 11',
+    title: 'Compact One-Page Resume',
     description:
       'Compact one-page resume that fits more roles without looking crowded.',
     previewId: 'preview-compact',
@@ -166,9 +167,9 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'split',
     label: 'Template 12',
-    title: 'Template 12',
+    title: 'Split Sidebar Resume',
     description:
-      'Split layout with a color sidebar for contact and skills.',
+      'Split resume template with a color sidebar for contact details and skills.',
     previewId: 'preview-split',
     data: splitResume,
     Component: ResumeTemplateTwelve,
@@ -176,7 +177,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'monogram',
     label: 'Template 13',
-    title: 'Template 13',
+    title: 'Monogram Resume',
     description:
       'Monogram header with warm serif type for design and architecture roles.',
     previewId: 'preview-monogram',
@@ -186,7 +187,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'editorial',
     label: 'Template 14',
-    title: 'Template 14',
+    title: 'Editorial Resume',
     description:
       'Editorial layout with a large name and a magazine-style column.',
     previewId: 'preview-editorial',
@@ -196,7 +197,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'metro',
     label: 'Template 15',
-    title: 'Template 15',
+    title: 'Analyst Resume',
     description:
       'Analyst resume with a soft header and a clear skills column.',
     previewId: 'preview-metro',
@@ -206,7 +207,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'pastel',
     label: 'Template 16',
-    title: 'Template 16',
+    title: 'Soft Card Resume',
     description:
       'Soft card layout for people operations and modern office roles.',
     previewId: 'preview-pastel',
@@ -216,7 +217,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'midnight',
     label: 'Template 17',
-    title: 'Template 17',
+    title: 'Leadership Resume',
     description:
       'Dark header and gold accents for consulting and leadership roles.',
     previewId: 'preview-midnight',
@@ -226,7 +227,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'rail',
     label: 'Template 18',
-    title: 'Template 18',
+    title: 'Professional Rail Resume',
     description:
       'Numbered sections with a side rail for legal and professional roles.',
     previewId: 'preview-rail',
@@ -236,7 +237,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'banner',
     label: 'Template 19',
-    title: 'Template 19',
+    title: 'Marketing Banner Resume',
     description:
       'Banner header resume for product marketing, with skills set off to the side.',
     previewId: 'preview-banner',
@@ -246,7 +247,7 @@ export const templates: TemplateDefinition[] = [
   {
     id: 'ledger',
     label: 'Template 20',
-    title: 'Template 20',
+    title: 'Finance Ledger Resume',
     description:
       'Finance resume with a date column, navy rules, and a paper background.',
     previewId: 'preview-ledger',

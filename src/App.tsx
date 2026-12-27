@@ -4,6 +4,7 @@ import { BiodataSheet } from './components/BiodataSheet'
 import { LiquidBackdrop } from './components/LiquidBackdrop'
 import { ResumeEditor } from './components/ResumeEditor'
 import { TipDownloadModal } from './components/TipDownloadModal'
+import { biodataEditorPath, resumeEditorPath } from './config/site'
 import {
   BIODATA_SHEET_HEIGHT,
   BIODATA_SHEET_WIDTH,
@@ -13,6 +14,8 @@ import {
 import { resumeForTemplate } from './data/defaultResume'
 import { templateById } from './data/templates'
 import { HomePage } from './pages/HomePage'
+import { homePathFor, parseAppPath, type AppRoute } from './seo/routes'
+import { SeoHead } from './seo/SeoHead'
 import type {
   BiodataData,
   BiodataTemplateId,
@@ -21,21 +24,69 @@ import type {
 } from './types'
 import { downloadResumePdf } from './utils/downloadPdf'
 
+function currentRoute() {
+  return parseAppPath(window.location.pathname)
+}
+
+function initialEditorState(route: AppRoute) {
+  const resumeId = route.view === 'resume' ? route.template : 'classic'
+  const biodataId = route.view === 'biodata' ? route.template : 'classic'
+  return {
+    template: resumeId,
+    resume: resumeForTemplate(resumeId),
+    biodata: defaultBiodata(biodataId),
+  }
+}
+
 function App() {
-  const [view, setView] = useState<'home' | 'resume' | 'biodata'>('home')
-  const [template, setTemplate] = useState<TemplateId>('classic')
-  const [resume, setResume] = useState<ResumeData>(resumeForTemplate('classic'))
-  const [biodata, setBiodata] = useState<BiodataData>(defaultBiodata)
+  const startingRoute = currentRoute()
+  const startingEditor = initialEditorState(startingRoute)
+  const [route, setRoute] = useState<AppRoute>(startingRoute)
+  const [template, setTemplate] = useState<TemplateId>(startingEditor.template)
+  const [resume, setResume] = useState<ResumeData>(startingEditor.resume)
+  const [biodata, setBiodata] = useState<BiodataData>(startingEditor.biodata)
   const [downloading, setDownloading] = useState(false)
   const [tipOpen, setTipOpen] = useState(false)
   const [previewScale, setPreviewScale] = useState(1)
   const previewRef = useRef<HTMLDivElement>(null)
   const activeTemplate = templateById(template)
   const PreviewTemplate = activeTemplate.Component
+  const view = route.view
+
+  const applyRoute = (next: AppRoute) => {
+    setRoute(next)
+    if (next.view === 'resume') {
+      setTemplate(next.template)
+      setResume(resumeForTemplate(next.template))
+    }
+    if (next.view === 'biodata') {
+      setBiodata(defaultBiodata(next.template))
+    }
+  }
+
+  const navigate = (path: string) => {
+    const next = parseAppPath(path)
+    if (window.location.pathname !== next.path) {
+      window.history.pushState({}, '', next.path)
+    }
+    applyRoute(next)
+  }
+
+  useEffect(() => {
+    const onPopState = () => applyRoute(currentRoute())
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  useEffect(() => {
+    if (window.location.pathname !== route.path) {
+      window.history.replaceState({}, '', route.path)
+    }
+  }, [route.path])
 
   useEffect(() => {
     window.scrollTo(0, 0)
-  }, [view])
+  }, [view, route.path])
 
   useEffect(() => {
     if (view === 'home') return
@@ -64,14 +115,11 @@ function App() {
   }, [biodata, resume.name, view])
 
   const createFromTemplate = (next: TemplateId) => {
-    setTemplate(next)
-    setResume(resumeForTemplate(next))
-    setView('resume')
+    navigate(resumeEditorPath(next))
   }
 
-  const createBiodata = (template: BiodataTemplateId) => {
-    setBiodata(defaultBiodata(template))
-    setView('biodata')
+  const createBiodata = (next: BiodataTemplateId) => {
+    navigate(biodataEditorPath(next))
   }
 
   const handleDownload = async () => {
@@ -112,8 +160,11 @@ function App() {
   if (view === 'home') {
     return (
       <>
+        <SeoHead route={route} />
         <LiquidBackdrop />
         <HomePage
+          category={route.category}
+          onCategoryChange={(category) => navigate(homePathFor(category))}
           onCreate={createFromTemplate}
           onCreateBiodata={createBiodata}
         />
@@ -125,6 +176,7 @@ function App() {
 
   return (
     <div className="flex min-h-screen flex-col">
+      <SeoHead route={route} />
       <LiquidBackdrop />
       <header className="glass mx-4 mt-4 flex items-center justify-between gap-4 rounded-[24px] px-6 py-[18px] text-[#1f2430] max-[800px]:flex-col max-[800px]:items-start">
         <div>
@@ -132,17 +184,38 @@ function App() {
             Resume & Biodata Builder
           </p>
           <h1 className="mt-0.5 mb-0 text-2xl font-semibold">
-            {isBiodata ? 'Create your biodata' : 'Create your resume'}
+            {isBiodata
+              ? route.template === 'floral'
+                ? 'Create your floral marriage biodata'
+                : 'Create your marriage biodata'
+              : `Create your ${activeTemplate.title}`}
           </h1>
+          <p className="mt-1 mb-0 max-w-[520px] text-sm leading-relaxed text-[#4b5563]">
+            {isBiodata
+              ? 'Edit personal and family details, preview the biodata, and download a free PDF. No login required.'
+              : `${activeTemplate.description} Edit the template and download a free PDF. No login required.`}
+          </p>
         </div>
         <div className="flex flex-wrap gap-2.5">
-          <button
-            type="button"
-            className="glass-btn cursor-pointer rounded-full px-3.5 py-2.5 text-[#1f2430]"
-            onClick={() => setView('home')}
+          <a
+            href={homePathFor(isBiodata ? 'biodata' : 'resume')}
+            className="glass-btn inline-flex cursor-pointer rounded-full px-3.5 py-2.5 text-[#1f2430] no-underline"
+            onClick={(event) => {
+              if (
+                event.button !== 0 ||
+                event.metaKey ||
+                event.altKey ||
+                event.ctrlKey ||
+                event.shiftKey
+              ) {
+                return
+              }
+              event.preventDefault()
+              navigate(homePathFor(isBiodata ? 'biodata' : 'resume'))
+            }}
           >
             Templates
-          </button>
+          </a>
           <button
             type="button"
             className="glass-btn cursor-pointer rounded-full px-3.5 py-2.5 text-[#1f2430]"

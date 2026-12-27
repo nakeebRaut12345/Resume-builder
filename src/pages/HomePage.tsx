@@ -1,10 +1,19 @@
-import { useState, type ReactNode } from 'react'
+import type { MouseEvent, ReactNode } from 'react'
+import { HomeSeoContent } from '../components/HomeSeoContent'
 import { BiodataSheet } from '../components/BiodataSheet'
+import {
+  biodataEditorPath,
+  BIODATA_HOME_PATH,
+  HOME_PATH,
+  resumeEditorPath,
+} from '../config/site'
 import { defaultBiodata } from '../data/defaultBiodata'
 import { templates } from '../data/templates'
 import type { BiodataTemplateId, TemplateId } from '../types'
 
 type HomePageProps = {
+  category: 'resume' | 'biodata'
+  onCategoryChange: (category: 'resume' | 'biodata') => void
   onCreate: (template: TemplateId) => void
   onCreateBiodata: (template: BiodataTemplateId) => void
 }
@@ -18,7 +27,7 @@ const biodataTemplates: Array<{
 }> = [
   {
     id: 'classic',
-    title: 'Marriage Biodata',
+    title: 'Classic Marriage Biodata',
     description:
       'Traditional biodata with personal, family, and contact details. Add one corner design, then mirror it horizontally or vertically.',
     previewId: 'preview-biodata',
@@ -26,7 +35,7 @@ const biodataTemplates: Array<{
   },
   {
     id: 'floral',
-    title: 'Floral Biodata',
+    title: 'Floral Marriage Biodata',
     description:
       'White floral layout with personal details beside the photo. Add one corner design, then mirror it horizontally or vertically.',
     previewId: 'preview-biodata-floral',
@@ -34,14 +43,34 @@ const biodataTemplates: Array<{
   },
 ]
 
+function handleInternalClick(
+  event: MouseEvent<HTMLAnchorElement>,
+  action: () => void,
+) {
+  if (
+    event.defaultPrevented ||
+    event.button !== 0 ||
+    event.metaKey ||
+    event.altKey ||
+    event.ctrlKey ||
+    event.shiftKey
+  ) {
+    return
+  }
+  event.preventDefault()
+  action()
+}
+
 function TemplateCard({
   title,
   description,
+  href,
   onCreate,
   children,
 }: {
   title: string
   description: string
+  href: string
   onCreate: () => void
   children: ReactNode
 }) {
@@ -58,29 +87,34 @@ function TemplateCard({
         <p className="mt-0 mb-4 text-sm leading-normal text-[#4b5563]">
           {description}
         </p>
-        <button
-          type="button"
-          className="glass-btn-primary cursor-pointer rounded-full px-5 py-2.5 font-semibold text-white"
-          onClick={onCreate}
+        <a
+          href={href}
+          className="glass-btn-primary inline-flex cursor-pointer rounded-full px-5 py-2.5 font-semibold text-white no-underline"
+          onClick={(event) => handleInternalClick(event, onCreate)}
         >
           Create
-        </button>
+        </a>
       </div>
     </article>
   )
 }
 
-export function HomePage({ onCreate, onCreateBiodata }: HomePageProps) {
-  const [category, setCategory] = useState<'resume' | 'biodata'>('resume')
-
+export function HomePage({
+  category,
+  onCategoryChange,
+  onCreate,
+  onCreateBiodata,
+}: HomePageProps) {
   return (
-    <div className="min-h-screen px-6 pt-10 pb-14">
+    <main className="min-h-screen px-6 pt-10 pb-14">
       <header className="glass relative mx-auto mb-8 max-w-[760px] overflow-hidden rounded-[32px] px-8 py-8">
         <div className="pointer-events-none absolute inset-x-16 top-0 h-[3px] rounded-b-full bg-gradient-to-r from-[#9fd0ff] via-[#c4a06a] to-[#e3b8ff]" />
         <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:gap-6 sm:text-left">
           <img
-            src="/ResumeBuilderLogo.png"
-            alt="Resume and Biodata Builder"
+            src="/ResumeBuilderLogo-sm.png"
+            alt="Resume and Biodata Builder logo"
+            width={291}
+            height={224}
             className="h-[112px] w-auto shrink-0 object-contain"
           />
           <div className="min-w-0 flex-1">
@@ -88,35 +122,46 @@ export function HomePage({ onCreate, onCreateBiodata }: HomePageProps) {
               Resume & Biodata Builder
             </p>
             <h1 className="mt-3 mb-2 font-display text-[42px] leading-none font-bold text-[#1f2430]">
-              Choose a template
+              {category === 'biodata'
+                ? 'Free biodata builder'
+                : 'Free resume builder'}
             </h1>
             <p className="mx-auto mt-0 mb-0 max-w-[460px] text-[15px] leading-relaxed text-[#4b5563] sm:mx-0">
-              Preview a design, then create your resume or marriage biodata.
+              {category === 'biodata'
+                ? 'Create a free biodata from a classic or floral template, add your details, and download a PDF. No login required.'
+                : 'Build a free resume from a template, edit your details, and download a PDF. You can also make a free biodata. No login required.'}
             </p>
-            <div className="glass-btn mx-auto mt-6 inline-flex rounded-full p-1 sm:mx-0">
-              <button
-                type="button"
-                className={`cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+            <nav
+              className="glass-btn mx-auto mt-6 inline-flex rounded-full p-1 sm:mx-0"
+              aria-label="Template categories"
+            >
+              <a
+                href={HOME_PATH}
+                className={`rounded-full px-5 py-2.5 text-sm font-semibold no-underline transition-colors ${
                   category === 'resume'
                     ? 'glass-btn-primary text-white'
                     : 'bg-transparent text-[#1f2430]'
                 }`}
-                onClick={() => setCategory('resume')}
+                onClick={(event) =>
+                  handleInternalClick(event, () => onCategoryChange('resume'))
+                }
               >
                 Resume
-              </button>
-              <button
-                type="button"
-                className={`cursor-pointer rounded-full px-5 py-2.5 text-sm font-semibold transition-colors ${
+              </a>
+              <a
+                href={BIODATA_HOME_PATH}
+                className={`rounded-full px-5 py-2.5 text-sm font-semibold no-underline transition-colors ${
                   category === 'biodata'
                     ? 'glass-btn-primary text-white'
                     : 'bg-transparent text-[#1f2430]'
                 }`}
-                onClick={() => setCategory('biodata')}
+                onClick={(event) =>
+                  handleInternalClick(event, () => onCategoryChange('biodata'))
+                }
               >
                 Marriage Biodata
-              </button>
-            </div>
+              </a>
+            </nav>
           </div>
         </div>
       </header>
@@ -130,6 +175,7 @@ export function HomePage({ onCreate, onCreateBiodata }: HomePageProps) {
                 key={template.id}
                 title={template.title}
                 description={template.description}
+                href={resumeEditorPath(template.id)}
                 onCreate={() => onCreate(template.id)}
               >
                 <Preview data={template.data} sheetId={template.previewId} />
@@ -144,6 +190,7 @@ export function HomePage({ onCreate, onCreateBiodata }: HomePageProps) {
               key={template.id}
               title={template.title}
               description={template.description}
+              href={biodataEditorPath(template.id)}
               onCreate={() => onCreateBiodata(template.id)}
             >
               <BiodataSheet data={template.data} sheetId={template.previewId} />
@@ -151,6 +198,11 @@ export function HomePage({ onCreate, onCreateBiodata }: HomePageProps) {
           ))}
         </div>
       )}
-    </div>
+
+      <HomeSeoContent
+        category={category}
+        onCategoryChange={onCategoryChange}
+      />
+    </main>
   )
 }
