@@ -28,6 +28,16 @@ function robotsTxt(origin: string) {
 function seoFilesPlugin(envUrl: string): Plugin {
   return {
     name: 'seo-files',
+    transformIndexHtml(html) {
+      const origin = siteOrigin(envUrl)
+      if (!origin) return html
+      return html
+        .replace(
+          '<meta name="author" content="Resume & Biodata Builder" />',
+          `<meta name="author" content="Resume & Biodata Builder" />\n    <link rel="canonical" href="${origin}/" />`,
+        )
+        .replace('content="/"', `content="${origin}/"`)
+    },
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const origin = siteOrigin(envUrl, req.headers.host)
