@@ -50,8 +50,11 @@ export function TipDownloadModal({
             We don't save any of your personal data
           </p>
           <p className="mt-1 mb-0 text-sm leading-relaxed text-[#3d5c32]">
-            Your details stay with you. Download is free, and you can support us
+            Download is free, and you can support us
             yourself with any amount you choose.
+          </p>
+          <p className="mt-2 mb-0 text-[15px] font-bold leading-snug text-[#245c18]">
+            Half of every tip goes to charity.
           </p>
         </div>
         <h2
