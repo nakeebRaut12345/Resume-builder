@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 import { HomeSeoContent } from '../components/HomeSeoContent'
 import { BiodataSheet } from '../components/BiodataSheet'
+import { MoreServicesMenu } from '../components/MoreServicesMenu'
 import {
   biodataEditorPath,
   BIODATA_HOME_PATH,
@@ -157,8 +158,11 @@ export function HomePage({
 }: HomePageProps) {
   return (
     <main className="min-h-screen px-6 pt-10 pb-14">
-      <header className="glass relative mx-auto mb-8 max-w-[760px] overflow-hidden rounded-[32px] px-8 py-8">
+      <header className="glass relative z-20 mx-auto mb-8 max-w-[760px] overflow-visible rounded-[32px] px-8 py-8">
         <div className="pointer-events-none absolute inset-x-16 top-0 h-[3px] rounded-b-full bg-gradient-to-r from-[#9fd0ff] via-[#c4a06a] to-[#e3b8ff]" />
+        <div className="relative z-20 mb-6 flex justify-end max-sm:justify-center">
+          <MoreServicesMenu />
+        </div>
         <div className="flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:gap-6 sm:text-left">
           <img
             src="/ResumeBuilderLogo-sm.png"

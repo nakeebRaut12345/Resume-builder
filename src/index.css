@@ -147,8 +147,41 @@ body {
   }
 }
 
+.services-menu {
+  background: #ffffff;
+  box-shadow: 0 16px 40px rgb(31 36 48 / 0.14);
+}
+
+.promo-link {
+  position: relative;
+  overflow: hidden;
+}
+
+.promo-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+  animation: promo-shine 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes promo-shine {
+  0% {
+    transform: translateX(-130%);
+  }
+  100% {
+    transform: translateX(130%);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .liquid-blob {
     animation: none;
+  }
+
+  .promo-link::after {
+    animation: none;
+    display: none;
   }
 }
